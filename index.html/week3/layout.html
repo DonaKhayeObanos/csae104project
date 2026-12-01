@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Layout Practical</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        /* Flexbox Layout */
+
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .flex-container div {
+            flex: 1 1 30%;
+            min-height: 120px;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+            border-radius: 8px;
+        }
+
+        /* Grid Layout */
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .grid-container div {
+            min-height: 120px;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .box-a { background: #e74c3c; }
+        .box-b { background: #3498db; }
+        .box-c { background: #2ecc71; }
+        .box-d { background: #9b59b6; }
+        .box-e { background: #f39c12; }
+        .box-f { background: #34495e; }
+
+        @media (max-width: 600px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Flexbox Layout</h2>
+
+    <div class="flex-container">
+        <div class="box-a">A</div>
+        <div class="box-b">B</div>
+        <div class="box-c">C</div>
+        <div class="box-d">D</div>
+        <div class="box-e">E</div>
+        <div class="box-f">F</div>
+    </div>
+
+    <h2>Grid Layout</h2>
+
+    <div class="grid-container">
+        <div class="box-a">A</div>
+        <div class="box-b">B</div>
+        <div class="box-c">C</div>
+        <div class="box-d">D</div>
+        <div class="box-e">E</div>
+        <div class="box-f">F</div>
+    </div>
+
+    <p>
+        CSS Grid was easier for this layout because it allows
+        me to arrange the boxes into rows and columns more easily.
+    </p>
+
+</body>
+</html>
