@@ -1,3 +1,4 @@
+
 const authModal = document.querySelector("#authModal");
 const loginScreen = document.querySelector("#loginScreen");
 const registerScreen = document.querySelector("#registerScreen");
@@ -41,7 +42,7 @@ const updateHeader = () => {
     welcomeText.classList.toggle("hidden", !user);
 
     if (user) {
-        welcomeText.textContent = `Welcome, ${user.name}!`;
+        welcomeText.textContent = `Welcome, ${user.name}`;
     }
 };
 
@@ -162,4 +163,20 @@ window.addEventListener("load", () => {
         document.querySelector("#splash").classList.add("hidden");
         document.body.classList.remove("loading");
     }, 1500);
+});
+
+const searchInput = document.querySelector("#searchInput");
+
+searchInput.addEventListener("input", () => {
+    const searchValue = searchInput.value.toLowerCase().trim();
+
+    document.querySelectorAll(".notice").forEach((notice) => {
+        const matches = notice.textContent.toLowerCase().includes(searchValue);
+        notice.classList.toggle("hidden", !matches);
+    });
+
+    document.querySelectorAll("#deadlines tbody tr").forEach((row) => {
+        const matches = row.textContent.toLowerCase().includes(searchValue);
+        row.classList.toggle("hidden", !matches);
+    });
 });
